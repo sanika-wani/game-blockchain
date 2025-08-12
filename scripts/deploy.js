@@ -29,6 +29,16 @@ async function main() {
   const tx = await gameToken.setTokenStore(await tokenStore.getAddress());
   await tx.wait();
   console.log("✅ Minter set to TokenStore");
+
+  // ✅ Deploy PlayGame with both required arguments
+  console.log("🎮 Deploying PlayGame...");
+  const PlayGame = await hre.ethers.getContractFactory("PlayGame");
+  const playGame = await PlayGame.deploy(
+    await gameToken.getAddress(), // _gameToken
+    deployer.address               // _operator
+  );
+  await playGame.waitForDeployment();
+  console.log(`✅ PlayGame deployed at: ${await playGame.getAddress()}`);
 }
 
 // Hardhat execution

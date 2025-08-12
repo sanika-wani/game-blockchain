@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><title>TriX</title></head>
+<body>
+  <h1>TriX Dashboard</h1>
+  <div>
+    <input id="usdtAmount" placeholder="USDT amount" />
+    <button onclick="purchase()">Buy GT</button>
+  </div>
+  <div>
+    <input id="matchId" placeholder="Match ID" />
+    <input id="p1" placeholder="Player 1 address" />
+    <input id="p2" placeholder="Player 2 address" />
+    <input id="stake" placeholder="Stake amount (GT)" />
+    <button onclick="createMatch()">Create Match</button>
+  </div>
+  <div>
+    <input id="winner" placeholder="Winner address" />
+    <button onclick="submitResult()">Submit Result</button>
+  </div>
+<script>
+  async function purchase() {
+    const amt = document.getElementById("usdtAmount").value;
+    const res = await fetch(`http://localhost:3000/purchase?amount=${amt}`);
+    console.log(await res.json());
+  }
+  async function createMatch() {
+    const body = {
+      matchId: document.getElementById("matchId").value,
+      p1: document.getElementById("p1").value,
+      p2: document.getElementById("p2").value,
+      stake: document.getElementById("stake").value
+    };
+    const res = await fetch("http://localhost:3000/match/start", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    console.log(await res.json());
+  }
+  async function submitResult() {
+    const body = {
+      matchId: document.getElementById("matchId").value,
+      winner: document.getElementById("winner").value
+    };
+    const res = await fetch("http://localhost:3000/match/result", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    console.log(await res.json());
+  }
+</script>
+</body>
+</html>
